@@ -1,0 +1,2 @@
+# httpsmaelbotstoreallpaymentvercelapp
+Deployed via Bot
