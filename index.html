@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140c07">
+<title>MAELBOT STORE | Pembayaran</title>
+<meta name="description" content="Pusat pembayaran resmi MAELBOT STORE. QRIS, DANA, GoPay, SeaBank.">
+<link rel="icon" href="assets/title.png">
+<style>
+:root{
+  --bg:#0a0605;
+  --card:rgba(18,11,7,.82);
+  --line:rgba(205,127,50,.35);
+  --copper:#d98a4a;
+  --copper-2:#f0b27a;
+  --text:#f4ece4;
+  --muted:#b9a899;
+  --ok:#3ecf8e;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.bg{
+  position:fixed;inset:0;z-index:-2;
+  background:#000 url(assets/bg.jpg) center top/cover no-repeat;
+}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.72) 40%,rgba(0,0,0,.88));
+}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 0}
+
+/* header */
+.hero{text-align:center;padding:8px 0 4px}
+.hero img{width:min(86%,380px);height:auto;filter:drop-shadow(0 0 18px rgba(217,138,74,.45))}
+.badge{
+  display:inline-block;margin-top:2px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;
+  font-size:11px;letter-spacing:.28em;color:var(--copper-2);background:rgba(0,0,0,.45);text-transform:uppercase
+}
+.sub{margin-top:10px;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:22px;margin:22px 0 6px;text-align:center;line-height:1.3}
+.lead{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px}
+
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}
+.sec-head h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-2)}
+.sec-head span{font-size:12px;color:var(--muted)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px;margin-bottom:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,.45)
+}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chip{
+  font-weight:800;letter-spacing:.14em;font-size:13px;color:#1a0f08;
+  background:linear-gradient(135deg,var(--copper-2),var(--copper));
+  padding:5px 12px;border-radius:8px
+}
+.label{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.qris-img{
+  width:100%;border-radius:14px;display:block;border:1px solid var(--line);cursor:zoom-in
+}
+.meta{margin:12px 0;font-size:14px;line-height:1.7}
+.meta b{color:var(--copper-2)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:.2s
+}
+.btn:hover,.btn:active{background:rgba(217,138,74,.18);border-color:var(--copper)}
+.btn.primary{background:linear-gradient(135deg,var(--copper-2),var(--copper));color:#1a0f08;border:none}
+.btn.primary:hover{filter:brightness(1.08)}
+.note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+.acc{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acc .num{font-size:20px;font-weight:700;letter-spacing:.06em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.acc .an{font-size:13px;color:var(--muted)}
+.acc .an b{color:var(--text);letter-spacing:.08em}
+.copy{flex:0 0 auto;min-width:92px;flex:none}
+
+.warn{
+  border:1px solid rgba(255,180,60,.45);background:rgba(255,170,40,.08);
+  border-radius:14px;padding:14px;font-size:13px;line-height:1.65;color:#f3dcb4;margin:6px 0 20px
+}
+.warn b{color:#ffd28a}
+
+footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.16em;padding:22px 0 6px;text-transform:uppercase}
+
+/* sticky bar */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 35%);
+}
+.bar .btn{max-width:520px;margin:0 auto;display:flex;width:100%;padding:15px;font-size:15px}
+
+/* music toggle */
+.music{
+  position:fixed;top:14px;right:14px;z-index:30;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(10,6,5,.8);color:var(--copper-2);
+  display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)
+}
+.music svg{width:22px;height:22px}
+.music .off{display:none}
+.music.muted .on{display:none}.music.muted .off{display:block}
+.music.playing::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--copper);
+  animation:pulse 1.8s infinite
+}
+@keyframes pulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+
+/* modals */
+.modal{
+  position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);
+  display:none;align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.sheet{
+  width:100%;max-width:440px;background:#140c07;border:1px solid var(--line);border-radius:20px;
+  padding:20px;position:relative;max-height:92vh;overflow:auto
+}
+.sheet h3{font-size:18px;margin-bottom:6px}
+.sheet p{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:16px}
+.x{
+  position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:transparent;color:var(--text);font-size:20px;cursor:pointer
+}
+.wa{
+  display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;margin-bottom:10px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);text-decoration:none;transition:.2s
+}
+.wa:hover{border-color:var(--ok);background:rgba(62,207,142,.1)}
+.wa .ic{width:42px;height:42px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}
+.wa .ic svg{width:24px;height:24px;fill:#fff}
+.wa strong{display:block;font-size:15px}
+.wa small{color:var(--muted);font-size:12.5px}
+.zoom{padding:10px}
+.zoom .sheet{padding:10px;max-width:560px}
+.zoom img{width:100%;display:block;border-radius:12px}
+.zoom .x{top:6px;right:6px;background:rgba(0,0,0,.7)}
+
+.toast{
+  position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#1d2a22;border:1px solid var(--ok);color:#d6ffe9;padding:10px 18px;border-radius:999px;
+  font-size:13px;z-index:80;transition:.25s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<button class="music" id="music" aria-label="Nyalakan / matikan musik" title="Musik">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+</button>
+
+<audio id="bgm" src="assets/backsound.mp3" loop preload="auto" playsinline></audio>
+
+<main class="wrap">
+  <header class="hero">
+    <img src="assets/title.png" alt="MAELBOT STORE">
+    <div><span class="badge">Payment Center</span></div>
+    <p class="sub">Pusat Pembayaran Resmi</p>
+  </header>
+
+  <h1>Bayar Pesanan MAELBOT STORE</h1>
+  <p class="lead">Pilih metode pembayaran, lalu pastikan nama penerima sesuai sebelum transfer.</p>
+
+  <div class="sec-head"><h2>Metode Pembayaran</h2><span>4 pilihan</span></div>
+
+  <!-- QRIS -->
+  <section class="card" id="qris">
+    <div class="card-top"><span class="chip">QRIS</span><span class="label">Scan &amp; bayar</span></div>
+    <img class="qris-img" id="qrisImg" src="assets/qris.jpg" alt="QRIS maelbot store">
+    <div class="meta">
+      Nama QRIS: <b>maelbot store</b><br>
+      NMID: <b>ID1026529812988</b>
+    </div>
+    <div class="row">
+      <a class="btn" href="assets/qris.jpg" download="QRIS-MAELBOT-STORE.jpg">↓ Download QRIS</a>
+      <button class="btn" id="zoomBtn" type="button">↗ Perbesar QRIS</button>
+    </div>
+    <p class="note">QRIS dapat discan memakai semua aplikasi pembayaran yang mendukung QRIS.</p>
+  </section>
+
+  <!-- DANA -->
+  <section class="card">
+    <div class="card-top"><span class="chip">DANA</span></div>
+    <div class="acc">
+      <div>
+        <div class="num">085705461893</div>
+        <div class="an">ATAS NAMA: <b>NU••IAH</b></div>
+      </div>
+      <button class="btn copy" data-copy="085705461893" type="button">Salin</button>
+    </div>
+  </section>
+
+  <!-- GOPAY -->
+  <section class="card">
+    <div class="card-top"><span class="chip">GOPAY</span></div>
+    <div class="acc">
+      <div>
+        <div class="num">081522650272</div>
+        <div class="an">ATAS NAMA: <b>NU••IAH</b></div>
+      </div>
+      <button class="btn copy" data-copy="081522650272" type="button">Salin</button>
+    </div>
+  </section>
+
+  <!-- SEABANK -->
+  <section class="card">
+    <div class="card-top"><span class="chip">SEABANK</span></div>
+    <div class="acc">
+      <div>
+        <div class="num">901698305820</div>
+        <div class="an">ATAS NAMA: <b>NU••IAH</b></div>
+      </div>
+      <button class="btn copy" data-copy="901698305820" type="button">Salin</button>
+    </div>
+  </section>
+
+  <div class="warn">
+    ⚠️ <b>Catatan penting:</b> Nama QRIS harus <b>maelbot store</b>, sedangkan nama DANA, GoPay, dan SeaBank harus <b>NU••IAH</b>.
+    Setelah transfer, wajib kirim bukti transfer ke admin lewat tombol di bawah.
+  </div>
+
+  <footer>© MAELBOT STORE. All rights reserved.</footer>
+</main>
+
+<div class="bar">
+  <button class="btn primary" id="proofBtn" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+    Kirim Bukti Transfer
+  </button>
+</div>
+
+<!-- WA chooser -->
+<div class="modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Tutup">×</button>
+    <h3 id="waTitle">Kirim Bukti Transfer</h3>
+    <p>Pilih salah satu WhatsApp admin untuk mengirim dan konfirmasi bukti transfer kamu.</p>
+    <a class="wa" id="waMain" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span>
+      <span><strong>WA Utama</strong><small>0857-0546-1893</small></span>
+    </a>
+    <a class="wa" id="waPrib" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span>
+      <span><strong>WA Prib</strong><small>0813-4578-7261</small></span>
+    </a>
+  </div>
+</div>
+
+<!-- QRIS zoom -->
+<div class="modal zoom" id="zoomModal" role="dialog" aria-modal="true" aria-label="QRIS diperbesar">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Tutup">×</button>
+    <img src="assets/qris.jpg" alt="QRIS diperbesar">
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var WA_MAIN="6285705461893", WA_PRIB="6281345787261";
+  var msg="Halo admin MAELBOT STORE, saya ingin mengirim bukti transfer pembayaran pesanan saya.\n\nMetode bayar: \nNama pemesan: \nPesanan: ";
+  var q="?text="+encodeURIComponent(msg);
+  document.getElementById("waMain").href="https://wa.me/"+WA_MAIN+q;
+  document.getElementById("waPrib").href="https://wa.me/"+WA_PRIB+q;
+
+  var $=function(id){return document.getElementById(id)};
+  var toastEl=$("toast"),tt;
+  function toast(t){toastEl.textContent=t;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("show")},1800)}
+
+  /* modals */
+  function open(id){$(id).classList.add("show")}
+  function closeAll(){document.querySelectorAll(".modal").forEach(function(m){m.classList.remove("show")})}
+  $("proofBtn").onclick=function(){open("waModal")};
+  $("zoomBtn").onclick=$("qrisImg").onclick=function(){open("zoomModal")};
+  document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeAll});
+  document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)closeAll()})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+
+  /* copy */
+  function fallbackCopy(t){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a)}
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.onclick=function(){
+      var t=b.getAttribute("data-copy");
+      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){fallbackCopy(t)});
+      toast("Nomor "+t+" disalin");
+      var o=b.textContent;b.textContent="Tersalin ✓";setTimeout(function(){b.textContent=o},1500);
+    };
+  });
+
+  /* music: loop + on/off */
+  var a=$("bgm"),m=$("music"),wantOn=true;
+  try{if(localStorage.getItem("mb_music")==="off")wantOn=false}catch(e){}
+  a.volume=.6;
+  function ui(){var p=!a.paused;m.classList.toggle("playing",p);m.classList.toggle("muted",!p)}
+  function play(){return a.play().then(ui).catch(ui)}
+  function pause(){a.pause();ui()}
+  a.addEventListener("ended",function(){a.currentTime=0;a.play().catch(function(){})}); // jaga-jaga ulang otomatis
+  a.addEventListener("play",ui);a.addEventListener("pause",ui);
+  m.onclick=function(e){
+    e.stopPropagation();
+    if(a.paused){wantOn=true;try{localStorage.setItem("mb_music","on")}catch(e){}play()}
+    else{wantOn=false;try{localStorage.setItem("mb_music","off")}catch(e){}pause()}
+  };
+  ui();
+  if(wantOn){
+    play(); // coba autoplay; jika diblokir browser, mulai di interaksi pertama
+    var kick=function(){
+      if(wantOn&&a.paused)play();
+      ["pointerdown","touchstart","keydown","scroll"].forEach(function(ev){window.removeEventListener(ev,kick)});
+    };
+    ["pointerdown","touchstart","keydown","scroll"].forEach(function(ev){window.addEventListener(ev,kick,{passive:true})});
+  }
+  document.addEventListener("visibilitychange",function(){if(document.hidden&&!a.paused)a.pause();else if(!document.hidden&&wantOn&&a.paused)play()});
+})();
+</script>
+</body>
+</html>
